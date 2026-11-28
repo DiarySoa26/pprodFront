@@ -2,6 +2,7 @@ import {
   getBudgetDetails,
   getBudgetMensuel,
 } from "@/services/budget-details-service"
+import { calculerCompteResultat } from "@/lib/compte-resultat"
 
 const MOIS = [
   "Janvier", "Février", "Mars", "Avril",
@@ -512,7 +513,12 @@ function construireTableaux(donnees) {
   }
 
   // COMPTE DE RÉSULTAT
-  const compteResultat = d["compte-resultat"] || []
+  // Mêmes calculs que l'onglet "Compte de résultat"
+  const compteResultat = calculerCompteResultat(
+    d["compte-resultat"] || [],
+    d.charges || [],
+    d["frais-export"] || []
+  )
 
   if (compteResultat.length) {
     tableaux.push(
@@ -724,7 +730,7 @@ async function exporterPDF(tableaux, annee) {
     doc.setTextColor(110, 120, 130)
 
     doc.text(
-      `Simplifie - SXMXDX | Page ${p}/${pages}`,
+      `${p}/${pages}`,
       largeur - 10,
       hauteur - 8,
       { align: "right" }

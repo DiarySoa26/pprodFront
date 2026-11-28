@@ -232,13 +232,7 @@ export async function exporterPredictionPDF({
     pdf.setTextColor(120)
 
     pdf.text(
-      `SOMIDA | Prévision ${prediction.annee}`,
-      marge,
-      hauteur - 8
-    )
-
-    pdf.text(
-      `${i} / ${pages}`,
+      `${i}/${pages}`,
       largeur - marge,
       hauteur - 8,
       { align: "right" }

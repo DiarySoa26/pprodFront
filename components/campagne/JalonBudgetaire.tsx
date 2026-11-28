@@ -40,6 +40,7 @@ type Props = {
   exerciceId: number
   jalons: Jalon[]
   busy?: boolean
+  peutValider?: boolean
   onJalonTermine?: () => void | Promise<void>
 }
 
@@ -69,6 +70,7 @@ export default function JalonBudgetaire({
   exerciceId,
   jalons = [],
   busy = false,
+  peutValider = true,
   onJalonTermine
 }: Props) {
 
@@ -465,7 +467,7 @@ export default function JalonBudgetaire({
                       Vérifier les détails
                     </Button>
 
-                    {consultationEffectuee && (
+                    {peutValider && consultationEffectuee && (
                       <Button
                         type="button"
                         size="sm"

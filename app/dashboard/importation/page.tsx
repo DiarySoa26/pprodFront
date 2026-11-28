@@ -1,7 +1,8 @@
 
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { getSession } from "@/lib/session"
 import { Info } from "lucide-react"
 import {
   Card, CardContent, CardDescription, CardHeader, CardTitle
@@ -15,12 +16,31 @@ import CampagneBudgetaire from "@/components/campagne/CampagneBudgetaire"
 
 type Etape = "IMPORT" | "BUDGET" | "CAMPAGNE"
 
+// Rôles autorisés à importer, générer le budget et créer la campagne / les jalons
+const ROLES_IMPORTATION = ["ADMIN", "COMPTABLE"]
+// Rôles autorisés à vérifier les jalons et valider le budget
+const ROLES_VALIDATION = ["ADMIN", "DAF"]
+
 export default function ImportationPage() {
   const [etape, setEtape] = useState<Etape>("IMPORT")
   const [annee, setAnnee] = useState<number | null>(null)
   const [exerciceId, setExerciceId] = useState<number | null>(null)
   const [message, setMessage] = useState("")
   const [nouvelleId, setNouvelleId] = useState<number | null>(null)
+  const [role, setRole] = useState<string | null>(null)
+
+  useEffect(() => {
+    const session = getSession()
+    setRole(
+      String(session?.role || "")
+        .trim()
+        .toUpperCase()
+        .replace(/^ROLE_/, "")
+    )
+  }, [])
+
+  const peutImporter = role !== null && ROLES_IMPORTATION.includes(role)
+  const peutValider = role !== null && ROLES_VALIDATION.includes(role)
 
   // const importerTermine = (resultat: any) => {
   //   const anneeResultat = Number(resultat?.annee ?? resultat?.anneeExercice)
@@ -86,19 +106,26 @@ export default function ImportationPage() {
     setEtape("IMPORT")
   }
 
+  if (role === null) return null
+
   return (
     <div className="flex flex-1 flex-col">
       <div className="border-b bg-background px-6 py-5 lg:px-8">
         <h1 className="text-2xl font-semibold tracking-tight">
-          Budgétisation d&apos;un exercice
+          {peutImporter
+            ? <>Budgétisation d&apos;un exercice</>
+            : "Campagnes budgétaires"}
         </h1>
         <p className="mt-1 text-sm text-muted-foreground">
-          Importez un exercice puis générez son budget.
+          {peutImporter
+            ? "Importez un exercice puis générez son budget."
+            : "Consultez et validez les campagnes budgétaires."}
         </p>
       </div>
 
       <div className="flex-1 bg-muted/20 p-6 lg:p-8">
         <div className="mx-auto max-w-5xl space-y-6">
+          {peutImporter && (<>
 
           <div className="flex gap-3 rounded-lg border bg-background p-4">
             <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-muted">
@@ -146,7 +173,9 @@ export default function ImportationPage() {
           </Card>
 
           <ProcessusBudgetaire />
-          <CampagneBudgetaire nouvelleId={nouvelleId} />
+          </>)}
+
+          <CampagneBudgetaire nouvelleId={nouvelleId} peutValider={peutValider} />
 
         </div>
       </div>

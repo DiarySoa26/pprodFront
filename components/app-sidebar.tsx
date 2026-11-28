@@ -46,7 +46,7 @@ const data = {
       title: "Importation",
       url: "/dashboard/importation",
       icon: <UploadIcon />,
-      roles: ["ADMIN", "COMPTABLE"],
+      roles: ["ADMIN", "DAF", "COMPTABLE"],
     },
     {
       title: "Budgets",

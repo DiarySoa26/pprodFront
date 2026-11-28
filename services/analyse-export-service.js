@@ -153,13 +153,13 @@ export async function exporterAnalysePDF({
     showHead: "everyPage",
   })
 
-  // ----- Pied de page sur toutes les pages -----
+  // ----- Numéro de page sur toutes les pages -----
   const nombrePages = doc.getNumberOfPages()
   for (let page = 1; page <= nombrePages; page++) {
     doc.setPage(page)
     doc.setFontSize(9)
     doc.setTextColor(...COULEUR_PIED_DE_PAGE)
-    doc.text(`Simplifie - SXMXDX | Page ${page}/${nombrePages}`, largeurPage - 14, hauteurPage - 8, { align: "right" })
+    doc.text(`${page}/${nombrePages}`, largeurPage - 14, hauteurPage - 8, { align: "right" })
   }
 
   doc.save(`SOMIDA_Analyse_Budgetaire_${annee}.pdf`)

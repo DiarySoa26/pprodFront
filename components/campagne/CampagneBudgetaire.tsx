@@ -497,8 +497,10 @@ type Details = {
 
 export default function CampagneBudgetaire({
   nouvelleId,
+  peutValider = true,
 }: {
   nouvelleId: number | null
+  peutValider?: boolean
 }) {
   const [liste, setListe] = useState<Campagne[]>([])
 
@@ -619,6 +621,7 @@ export default function CampagneBudgetaire({
 
   const ouvrirConfirmation = () => {
     if (
+      !peutValider ||
       !id ||
       busy ||
       actualisation ||
@@ -638,6 +641,7 @@ export default function CampagneBudgetaire({
 
   const valider = async () => {
     if (
+      !peutValider ||
       !id ||
       busy ||
       actualisation ||
@@ -1016,11 +1020,12 @@ export default function CampagneBudgetaire({
                 exerciceId={details.campagne.exerciceId}
                 jalons={details.jalons}
                 busy={busy}
+                peutValider={peutValider}
                 onJalonTermine={actualiser}
               />
 
               {/* VALIDATION FINALE */}
-              {!fermee && (
+              {!fermee && peutValider && (
                 <div className="space-y-3">
                   {pret && (
                     <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950/20 dark:text-emerald-300">
