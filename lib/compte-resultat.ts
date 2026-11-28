@@ -516,6 +516,7 @@ export function calculerCompteResultat(
   // REMPLACEMENT DES VALEURS CALCULÉES
   // =====================================================
 
+  return data.map(ligne => {
     let mensuel: number[] | null = null
 
     if (correspond(
